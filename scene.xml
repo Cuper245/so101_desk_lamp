@@ -1,0 +1,63 @@
+<mujoco model="so101_desk_lamp_scene">
+    <include file="so101_new_calib.xml" />
+
+    <visual>
+        <headlight diffuse="0.35 0.35 0.35" ambient="0.18 0.18 0.18" specular="0 0 0" />
+        <rgba haze="0.15 0.25 0.35 1" />
+        <global azimuth="160" elevation="-20" />
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512"
+            height="3072" />
+        <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+            rgb2="0.1 0.2 0.3"
+            markrgb="0.8 0.8 0.8" width="300" height="300" />
+        <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+            reflectance="0.2" />
+        <material name="desk_wood" rgba="0.55 0.36 0.18 1" />
+        <material name="dark_plastic" rgba="0.03 0.03 0.035 1" />
+        <material name="paper" rgba="0.92 0.92 0.84 1" />
+        <material name="lamp_black" rgba="0.02 0.02 0.025 1" />
+        <material name="lamp_yellow" rgba="1.0 0.85 0.25 1" emission="0.6" />
+    </asset>
+
+    <worldbody>
+        <!-- General scene lighting -->
+        
+
+        <!-- Floor below the desk -->
+        <geom name="floor" size="5 5 0.05" pos="0 0 -0.75" type="plane" material="groundplane" />
+
+        <!-- Desk: tabletop surface is around z = 0, where the robot base is -->
+        <body name="desk" pos="0.45 0 0">
+            <geom name="desk_top" type="box" pos="0 0 -0.035" size="0.55 0.45 0.035" material="desk_wood" />
+
+            <geom name="desk_leg_front_left"  type="box" pos=" 0.45  0.35 -0.38" size="0.025 0.025 0.35" material="desk_wood" />
+            <geom name="desk_leg_back_left"   type="box" pos="-0.45  0.35 -0.38" size="0.025 0.025 0.35" material="desk_wood" />
+            <geom name="desk_leg_front_right" type="box" pos=" 0.45 -0.35 -0.38" size="0.025 0.025 0.35" material="desk_wood" />
+            <geom name="desk_leg_back_right"  type="box" pos="-0.45 -0.35 -0.38" size="0.025 0.025 0.35" material="desk_wood" />
+        </body>
+
+        <!-- Objects on top of the desk -->
+        <body name="notebook" pos="0.35 0.22 0.02">
+            <geom name="notebook_cover" type="box" size="0.16 0.11 0.012" material="paper" />
+            <geom name="notebook_spine" type="box" pos="-0.155 0 0.01" size="0.006 0.11 0.006" rgba="0.1 0.1 0.12 1" />
+        </body>
+
+        <body name="keyboard" pos="0.35 -0.22 0.02">
+            <geom name="keyboard_body" type="box" size="0.19 0.065 0.015" material="dark_plastic" />
+            <geom name="keyboard_key_row_1" type="box" pos="0 0.025 0.018" size="0.17 0.006 0.003" rgba="0.18 0.18 0.19 1" />
+            <geom name="keyboard_key_row_2" type="box" pos="0 0.000 0.018" size="0.17 0.006 0.003" rgba="0.18 0.18 0.19 1" />
+            <geom name="keyboard_key_row_3" type="box" pos="0 -0.025 0.018" size="0.17 0.006 0.003" rgba="0.18 0.18 0.19 1" />
+        </body>
+
+
+        <!-- Lamp body welded to the SO-101 end-effector frame.
+             If MuJoCo gives an error that gripper_frame_link does not exist,
+             change body1 below to the actual final body name printed by your model
+             body list, usually gripper_link or wrist_link. -->
+    
+    </worldbody>
+
+</mujoco>
